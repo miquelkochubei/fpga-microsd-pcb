@@ -53,9 +53,9 @@ This pinout is not the same as Digilent's Pmod MicroSD, so its pin constraints d
 
 ### Pull-ups and power
 
-CMD and DAT0 to DAT3 have 20 kΩ pull-ups to 3.3V. CLK has none. The card-detect switch pulls CD low when a card is in the socket, against its own 20 kΩ pull-up.
+CMD and DAT0 to DAT3 have 20kΩ pull-ups to 3V3. CLK has none. The card-detect switch pulls CD low when a card is in the socket, against its own 20kΩ pull-up.
 
-The card runs directly from the Pmod 3.3V. A 22 µF capacitor sits next to the Pmod header, and 1 µF and 100 nF capacitors sit under the card socket.
+The card runs directly from the Pmod 3V3. A 22µF capacitor sits next to the Pmod header, and 1 µF and 100 nF capacitors sit under the card socket.
 
 ## 3D View
 
