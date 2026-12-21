@@ -2,7 +2,7 @@
 
 A small microSD card PCB for the Arty A7 FPGA board, designed in KiCad. It plugs into a Pmod port and brings out all six SD lines, so the FPGA can read the card in 4-bit SD mode and not only in SPI mode. I designed it for my final project, to load the network weights into the FPGA faster than over UART.
 
-<img src="images/PCB_3D_Top.png" alt="microSD Pmod card, top side, 3D view" width="300"> <img src="images/PCB_3D_Bottom.png" alt="microSD Pmod card, bottom side, 3D view" width="300">
+<img src="images/PCB_Layout.png" alt="PCB layout, top layer in red and bottom layer in blue" width="700">
 
 Full schematic: [Diploma_Project_SD.pdf](Diploma_Project_SD.pdf)
 
@@ -16,6 +16,21 @@ Full schematic: [Diploma_Project_SD.pdf](Diploma_Project_SD.pdf)
 | Bus | 4-bit SD or SPI |
 | Power | 3.3V from the Pmod |
 | Components | 11 |
+
+## PCB Layout
+
+| Layer | Use |
+|---|---|
+| Top | SD lines, ground pour |
+| Inner 1 | Solid ground plane |
+| Inner 2 | 3.3V plane |
+| Bottom | SD lines, ground and 3.3V pours |
+
+The SD lines run as 0.2 mm traces on the two outer layers, and the 3.3V feeds run as 0.6 mm traces. Stitching vias around the board tie the outer ground pours to the inner ground plane.
+
+Keep-out areas under the microSD socket match the Hirose drawing. No copper, vias or parts are placed there.
+
+The socket and the Pmod header are on the top side. The six pull-ups are split between the two sides, next to the socket, and all three capacitors are on the bottom.
 
 ## Hardware Design
 
@@ -42,13 +57,11 @@ CMD and DAT0 to DAT3 have 20 kΩ pull-ups to 3.3V. CLK has none. The card-detect
 
 The card runs directly from the Pmod 3.3V. A 22 µF capacitor sits next to the Pmod header, and 1 µF and 100 nF capacitors sit under the card socket.
 
-### Layout
+## 3D View
 
-Inner layer 1 is a solid ground plane and inner layer 2 carries 3.3V. The outer layers have ground pours, and vias stitch them to the inner ground plane. The socket and the Pmod header are on the top side, and most of the passives are on the bottom.
-
-## PCB Layout
-
-<img src="images/PCB_Layout.png" alt="PCB layout, top and bottom layers" width="600">
+| Top side | Bottom side |
+|---|---|
+| <img src="images/PCB_3D_Top.png" alt="Top side, 3D view" width="300"> | <img src="images/PCB_3D_Bottom.png" alt="Bottom side, 3D view" width="300"> |
 
 ## License
 
