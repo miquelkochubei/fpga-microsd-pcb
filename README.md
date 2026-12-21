@@ -1,0 +1,57 @@
+# microSD Pmod Card for Arty A7
+
+A small microSD card PCB for the Arty A7 FPGA board, designed in KiCad. It plugs into a Pmod port and brings out all six SD lines, so the FPGA can read the card in 4-bit SD mode and not only in SPI mode. I designed it for my final project, to load the network weights into the FPGA faster than over UART.
+
+<img src="images/PCB_3D_Top.png" alt="microSD Pmod card, top side, 3D view" width="300"> <img src="images/PCB_3D_Bottom.png" alt="microSD Pmod card, bottom side, 3D view" width="300">
+
+Full schematic: [Diploma_Project_SD.pdf](Diploma_Project_SD.pdf)
+
+## Specifications
+
+| Parameter | Value |
+|---|---|
+| Host board | Digilent Arty A7 (Pmod port) |
+| PCB | 4 layers, 30 x 17 mm |
+| Card socket | Hirose DM3AT-SF-PEJM5, push-push, with card detect |
+| Bus | 4-bit SD or SPI |
+| Power | 3.3V from the Pmod |
+| Components | 11 |
+
+## Hardware Design
+
+### Pmod pinout
+
+| Pmod pin | Signal | SPI mode |
+|---|---|---|
+| 1 | Not connected | |
+| 2 | DAT0 | MISO |
+| 3 | CMD | MOSI |
+| 4 | DAT2 | |
+| 7 | CD (card detect) | |
+| 8 | DAT1 | |
+| 9 | CLK | SCK |
+| 10 | DAT3 | CS |
+| 5, 11 | GND | |
+| 6, 12 | 3.3V | |
+
+This pinout is not the same as Digilent's Pmod MicroSD, so its pin constraints do not carry over.
+
+### Pull-ups and power
+
+CMD and DAT0 to DAT3 have 20 kΩ pull-ups to 3.3V. CLK has none. The card-detect switch pulls CD low when a card is in the socket, against its own 20 kΩ pull-up.
+
+The card runs directly from the Pmod 3.3V. A 22 µF capacitor sits next to the Pmod header, and 1 µF and 100 nF capacitors sit under the card socket.
+
+### Layout
+
+Inner layer 1 is a solid ground plane and inner layer 2 carries 3.3V. The outer layers have ground pours, and vias stitch them to the inner ground plane. The socket and the Pmod header are on the top side, and most of the passives are on the bottom.
+
+## PCB Layout
+
+<img src="images/PCB_Layout.png" alt="PCB layout, top and bottom layers" width="600">
+
+## License
+
+© 2026 Michael Kochubey. All rights reserved.
+
+The schematic and PCB layout are my own design. They are shared here for viewing only. Copying them, modifying them or using them in other designs needs my written permission.
