@@ -6,6 +6,14 @@ A small microSD card PCB for the Arty A7 FPGA board, designed in KiCad. It plugs
 
 Full schematic: [Diploma_Project_SD.pdf](Diploma_Project_SD.pdf)
 
+## Assembled PCB
+
+The board after SMT assembly, before soldering the Pmod header.
+
+| Top side | Bottom side |
+|---|---|
+| <img src="images/PCB_top.png" alt="Assembled PCB, top side" width="350"> | <img src="images/PCB_buttom.png" alt="Assembled PCB, bottom side" width="350"> |
+
 ## Specifications
 
 | Parameter | Value |
@@ -16,14 +24,6 @@ Full schematic: [Diploma_Project_SD.pdf](Diploma_Project_SD.pdf)
 | Bus | 4-bit SD or SPI |
 | Power | 3.3 V from the Pmod |
 | Components | 11 |
-
-## Assembled PCB
-
-The board after SMT assembly, before soldering the Pmod header.
-
-| Top side | Bottom side |
-|---|---|
-| <img src="images/PCB_top.png" alt="Assembled PCB, top side" width="350"> | <img src="images/PCB_buttom.png" alt="Assembled PCB, bottom side" width="350"> |
 
 ## PCB Layout
 
